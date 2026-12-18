@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smudge Revealer</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <section class="hero" >
+        <div class="hero-content-foreground">
+            <h1>Dig In</h1>
+        </div>
+
+
+        <div class="hero-content-background">
+            <h3>The things worth finding are never on the surface. They live in the parts you almost scrolled past</h3>
+        </div>
+
+        <svg
+
+        xmins="http://www.w3.org/2000/svg"
+        preserveAspectRation="none"
+        class="smudge-revealer"
+        >
+
+        <defs>
+            <filter id="smudge-goo">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="25" />
+                <feColorMatrix
+                type="matrix"
+                values="1 0 0 0 0   0 1 0 0 0  0 0 1 0 0  0 0 0 60 -14"
+                />
+
+            </filter>
+        </defs>
+        <mask id="smudge-mask">
+            <g class="smudge-blobs" filter="url(#smudge-goo)"></g>
+        </mask>
+    
+        </svg>
+
+    </section>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
